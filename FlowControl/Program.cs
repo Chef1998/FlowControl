@@ -1,8 +1,7 @@
-﻿using System.ComponentModel.Design;
-
+﻿
 namespace FlowControl {
     internal class Program {
-        static void CheckAge() {
+        static void CheckAge() { // Uppgift 1 med extra funktionalitet för extrauppgift nr 2.
             Console.Write("Skriv ålder: ");
             if (uint.TryParse(Console.ReadLine(), out uint age)) {
                 if (age < 5 || age > 100) {
@@ -25,7 +24,7 @@ namespace FlowControl {
             Console.WriteLine();
         }
 
-        static int CheckPrice(uint age) {
+        static int CheckPrice(uint age) { // Hjälp funktion för uppgift 2.
             int price = 0;
             if (age < 5 || age > 100) {
                 price = 0;
@@ -42,7 +41,7 @@ namespace FlowControl {
             return price;
         }
 
-        static void CalculatePrice() {
+        static void CalculatePrice() { // Uppgift 2 med felhantering.
             int totalPrice = 0;
             Console.Write("Antal i sällskapet: ");
             if (uint.TryParse(Console.ReadLine(), out uint amount)) {
@@ -64,7 +63,7 @@ namespace FlowControl {
             Console.WriteLine();
         }
 
-        static void RepeatInput() {
+        static void RepeatInput() { // Uppgift 3
             Console.Write("Skriv ett ord eller en mening att repetera: ");
             string input = Console.ReadLine() ?? string.Empty;
             for (int i = 0; i < 10; i++) {
@@ -73,7 +72,7 @@ namespace FlowControl {
             Console.WriteLine();
         }
 
-        static void FindThirdWord() {
+        static void FindThirdWord() { // Uppgift 4
             Console.Write("Skriv en mening där 3:e ordet skall skrivas ut: ");
             string input = Console.ReadLine() ?? string.Empty;
             string[] split = input.Split(' ');
