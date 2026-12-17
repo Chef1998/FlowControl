@@ -1,8 +1,12 @@
-﻿namespace FlowControl {
+﻿using System.ComponentModel.Design;
+
+namespace FlowControl {
     internal class Program {
+
+
         static void CheckAge() {
             Console.Write("Skriv ålder: ");
-            if (int.TryParse(Console.ReadLine(), out int age)) {
+            if (uint.TryParse(Console.ReadLine(), out uint age)) {
                 if (age < 20) {
                     Console.WriteLine("Ungdomspris: 80kr");
                 }
@@ -17,15 +21,45 @@
                 Console.WriteLine("Ogiltig ålder");
             }
         }
+        static int CheckPrice(uint age) {
+            int price = 0;
+            if (age < 20) {
+                price = 80;
+            }
+            else if (age > 64) {
+                price = 90;
+            }
+            else {
+                price = 120;
+            }
+            return price;
+        }
 
         static void CalculatePrice() {
-
+            int totalPrice = 0;
+            Console.Write("Antal i sällskapet: ");
+            if (int.TryParse(Console.ReadLine(), out int amount)) {
+                for (int i = 0; i < amount; i++) {
+                    Console.Write($"Ålder Person {i + 1}: ");
+                    if (uint.TryParse(Console.ReadLine(), out uint age)) {
+                        totalPrice += CheckPrice(age);
+                    }
+                    else {
+                        Console.WriteLine("Ogiltig ålder");
+                        break;
+                    }
+                }
+                Console.WriteLine($"Totalkostnad för {amount} personer: {totalPrice}");
+            }
+            else {
+                Console.WriteLine("Ogiltigt antal");
+            }
         }
 
         static void Main() {
             bool running = true;
             do {
-                Console.WriteLine("-- Huvudmeny --\n\n0. Avsluta\n1. Kontrollera åldersgrupp");
+                Console.WriteLine("-- Huvudmeny --\n\n0. Avsluta\n1. Kontrollera åldersgrupp\n2. Räkna ut totalkostnad för sällskap");
                 Console.Write("Skriv menyalternativ: ");
                 string input = Console.ReadLine() ?? string.Empty;
 
