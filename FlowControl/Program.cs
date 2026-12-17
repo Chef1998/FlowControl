@@ -1,7 +1,11 @@
 ﻿
 namespace FlowControl {
     internal class Program {
-        static void CheckAge() { // Uppgift 1 med extra funktionalitet för extrauppgift nr 2.
+
+        // Uppgift 1 med extra funktionalitet för extrauppgift nr 2.
+        // Jag har medvetet behållt "age" logiken på två ställen(CheckAge() och CheckPrice())
+        // då uppgiften angav att man skulle använda sig av två nästlade if-satser.
+        static void CheckAge() {
             Console.Write("Skriv ålder: ");
             if (uint.TryParse(Console.ReadLine(), out uint age)) {
                 if (age < 5 || age > 100) {
@@ -75,7 +79,7 @@ namespace FlowControl {
         static void FindThirdWord() { // Uppgift 4
             Console.Write("Skriv en mening där 3:e ordet skall skrivas ut: ");
             string input = Console.ReadLine() ?? string.Empty;
-            string[] split = input.Split(' ');
+            string[] split = input.Split(' ', StringSplitOptions.RemoveEmptyEntries); // Tar bort om fler en ett mellanslag hittas.
 
             if (split.Length >= 3) {
                 Console.WriteLine($"Detta är tredje ordet: {split[2]}");
