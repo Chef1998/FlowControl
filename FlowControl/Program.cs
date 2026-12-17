@@ -2,8 +2,6 @@
 
 namespace FlowControl {
     internal class Program {
-
-
         static void CheckAge() {
             Console.Write("Skriv ålder: ");
             if (uint.TryParse(Console.ReadLine(), out uint age)) {
@@ -21,6 +19,7 @@ namespace FlowControl {
                 Console.WriteLine("Ogiltig ålder");
             }
         }
+
         static int CheckPrice(uint age) {
             int price = 0;
             if (age < 20) {
@@ -56,10 +55,19 @@ namespace FlowControl {
             }
         }
 
+        static void RepeatInput() {
+            Console.Write("Skriv ett ord eller en mening att repetera: ");
+            string input = Console.ReadLine() ?? string.Empty;
+            for(int i = 0; i < 10; i++) {
+                Console.Write($"{i + 1}. {input}, ");
+            }
+            Console.WriteLine();
+        }
+
         static void Main() {
             bool running = true;
             do {
-                Console.WriteLine("-- Huvudmeny --\n\n0. Avsluta\n1. Kontrollera åldersgrupp\n2. Räkna ut totalkostnad för sällskap");
+                Console.WriteLine("-- Huvudmeny --\n0. Avsluta\n1. Kontrollera åldersgrupp\n2. Räkna ut totalkostnad för sällskap\n3. Repetera ordet eller meningen 10 gånger");
                 Console.Write("Skriv menyalternativ: ");
                 string input = Console.ReadLine() ?? string.Empty;
 
@@ -73,6 +81,9 @@ namespace FlowControl {
                         break;
                     case "2":
                         CalculatePrice();
+                        break;
+                    case "3":
+                        RepeatInput();
                         break;
                     default:
                         Console.WriteLine("Fel! Skriv en siffra som motsvarar menyalternativen.");
